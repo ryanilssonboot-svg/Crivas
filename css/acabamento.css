@@ -1,0 +1,132 @@
+/* =====================================================================
+   Crivas 1.1.9 — acabamento visual e consistência de interação.
+   Camada complementar: não altera o motor de desenho nem o formato .crivas.
+   ===================================================================== */
+:root{
+  --ui-surface:#29292f;
+  --ui-surface-raised:#33333b;
+  --ui-border:#484852;
+  --ui-border-soft:rgba(255,255,255,.09);
+  --ui-accent:#8b78e8;
+  --ui-shadow:0 12px 34px rgba(0,0,0,.34);
+}
+
+/* Controles com estados previsíveis e alvos mais confortáveis */
+button,select,input,textarea{accent-color:var(--ui-accent)}
+button:disabled,select:disabled,input:disabled,textarea:disabled{
+  opacity:.42!important;cursor:not-allowed!important;filter:saturate(.45)
+}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,
+[role=button]:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid #b6a8ff!important;outline-offset:2px!important;
+  box-shadow:0 0 0 3px rgba(139,120,232,.18)
+}
+.kr-btn,.asset-btn,.rail-btn,.tx-style,.rv-panel button,.layer-advanced-controls button{
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease,
+    box-shadow .14s ease,transform .1s ease
+}
+.kr-btn:active:not(:disabled),.asset-btn:active:not(:disabled){transform:translateY(1px)}
+.kr-btn:disabled:hover,.asset-btn:disabled:hover{background:inherit;border-color:inherit}
+
+/* Barras superiores: agrupamento e hierarquia visual */
+#top-toolbars{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.tb-row{scrollbar-gutter:stable}
+.tb-group,.kr-group{border-color:rgba(0,0,0,.42);box-shadow:inset 0 1px rgba(var(--rgb-w,255,255,255),.025)}
+.tb-label{letter-spacing:.55px}
+.kr-brand{font-size:14px;letter-spacing:.45px}
+.share-btn{min-height:31px;padding-inline:15px;transition:transform .14s ease,background .14s ease,box-shadow .14s ease}
+.share-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#cacheStatus{padding:4px 8px;border:1px solid rgba(126,198,153,.16);border-radius:20px;background:rgba(126,198,153,.055)}
+
+/* Navegação lateral e painéis */
+#left-panel{background:var(--n-29292f,#29292f)}
+#rail{background:var(--n-202026,#202026);border-right-color:var(--n-17171b,#17171b);padding-top:10px;padding-bottom:10px}
+.rail-btn{position:relative;min-height:48px;border-radius:10px;color:var(--n-bfc0cb,#bfc0cb)}
+.rail-btn i{transition:background .14s ease,transform .14s ease}
+.rail-btn:hover{color:var(--n-ffffff,#fff);background:rgba(var(--rgb-w,255,255,255),.035)}
+.rail-btn:hover i{transform:translateY(-1px)}
+.rail-btn.on{color:var(--n-ffffff,#fff);background:rgba(139,120,232,.10)}
+.rail-btn.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 4px 4px 0;background:#a895ff}
+.rail-btn.on i{background:#57499b;box-shadow:inset 0 0 0 1px rgba(202,190,255,.12)}
+#pane-wrap{background:var(--n-29292f,#29292f);overscroll-behavior:contain}
+.pane{gap:10px}
+.pane .el-h{padding-bottom:5px;border-bottom:1px solid var(--ui-border-soft)}
+.acc-h{position:relative;transition:background .14s ease,color .14s ease}
+.acc-h:hover{color:var(--n-ffffff,#fff)}
+.acc-h.open{color:var(--n-e8e1ff,#e8e1ff);background:var(--n-302d3b,#302d3b)}
+.acc-c{gap:6px}
+
+/* Elementos, texto e itens de biblioteca */
+.el-search{min-height:38px;transition:border-color .14s ease,box-shadow .14s ease}
+.el-search:focus-within{border-color:#9582ee;box-shadow:0 0 0 3px rgba(139,120,232,.13)}
+.el-cat{border-radius:9px;transition:background .14s ease}
+.el-cat:hover{background:rgba(var(--rgb-w,255,255,255),.045)}
+.el-cat span{transition:transform .14s ease,box-shadow .14s ease}
+.el-cat:focus-visible span{outline:2px solid #b6a8ff;outline-offset:3px}
+.tx-add{box-shadow:0 3px 12px rgba(0,0,0,.12)}
+.tx-fonts button,.tx-style{border-radius:8px}
+.ly-wrap{gap:7px}
+.ly-box{gap:5px}
+.ly-item{border-color:var(--n-45454f,#45454f);background:var(--n-303037,#303037);padding:7px;gap:5px}
+.ly-item.sel{border-color:#a28eff;background:var(--n-373342,#373342);box-shadow:inset 3px 0 #a28eff,0 0 0 1px rgba(162,142,255,.12)}
+.ly-item .ly-bot{padding-top:3px;border-top:1px solid rgba(var(--rgb-w,255,255,255),.055)}
+
+/* Linha do tempo: separação de quadros e foco no quadro atual */
+#kr-timeline{box-shadow:0 -3px 12px rgba(0,0,0,.12)}
+#kr-tl-header{gap:5px}
+.kr-r-cell{transition:background-color .1s ease,color .1s ease}
+.kr-cell{transition:filter .1s ease,box-shadow .1s ease}
+.kr-cell:hover{filter:brightness(1.22)}
+.kr-cell.cur-active{box-shadow:inset 0 0 0 2px #ffb34d,0 0 0 1px rgba(255,179,77,.18)}
+.kr-track-label.selected{box-shadow:inset 3px 0 #a28eff;background:var(--n-403a4b,#403a4b)}
+
+/* Janelas e popovers */
+.kr-modal-overlay{padding:16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.kr-modal-box{border-radius:12px;border-color:var(--n-50505c,#50505c);box-shadow:var(--ui-shadow);max-height:min(92vh,900px)}
+.kr-modal-header{min-height:44px;padding:10px 14px;letter-spacing:.1px}
+.kr-modal-body{overflow:auto;overscroll-behavior:contain;padding:14px}
+.kr-modal-footer{padding:10px 14px;gap:8px}
+.kr-modal-footer .kr-btn{min-width:76px}
+#export-modal{padding:52px 12px 12px}
+#export-modal .kr-modal-box{max-height:calc(100vh - 64px);overflow:auto}
+.floating-popover{border-color:rgba(var(--rgb-w,255,255,255),.2);box-shadow:0 14px 36px rgba(0,0,0,.48)}
+
+/* Referências, máscaras e grupos: estados coerentes com a interface */
+.rv-panel{border-color:var(--n-4b4b56,#4b4b56);background:var(--n-2d2d34,#2d2d34);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.rv-item{transition:border-color .14s ease,background .14s ease}
+.rv-item:hover{border-color:var(--n-696477,#696477)}
+.rv-item.selected{border-color:#a28eff;background:var(--n-383246,#383246);box-shadow:inset 2px 0 #a28eff}
+.layer-advanced-controls button:hover,.rv-head button:hover,.rv-edit button:hover{border-color:#a28eff}
+.ly-group-head{min-height:30px;border-color:var(--n-5b536d,#5b536d);background:var(--n-302d38,#302d38)}
+
+/* Divisores redimensionáveis com indicação mais clara */
+.resizer-v,.resizer-h{transition:background-color .12s ease,color .12s ease}
+.resizer-v:hover,.resizer-v.dragging,.resizer-h:hover,.resizer-h.dragging{background:#8b78e8;color:#fff}
+
+/* Campos: seleção de texto volta a ser possível onde faz sentido */
+input,textarea,[contenteditable=true],.tx-fonts button,.hint,.rv-name{user-select:text;-webkit-user-select:text}
+input[type=range],input[type=checkbox],input[type=color],button{user-select:none;-webkit-user-select:none}
+
+/* Toasts respeitam áreas seguras em celulares */
+#toasts{bottom:max(18px,env(safe-area-inset-bottom,18px));z-index:500}
+
+@media(max-width:820px){
+  #top-toolbars{max-width:100%;}
+  .tb-row{scrollbar-width:thin;overscroll-behavior-x:contain}
+  #left-panel{min-width:0}
+  .pane{padding:8px}
+  .kr-modal-overlay{padding:10px}
+  #export-modal{padding:46px 8px 8px}
+  #export-modal .kr-modal-box{width:min(350px,96vw)}
+  .kr-modal-box{max-width:96vw;max-height:94dvh}
+}
+@media(max-width:540px){
+  .kr-modal-header{padding:9px 11px}
+  .kr-modal-body{padding:10px}
+  .kr-modal-footer{padding:9px 10px}
+  #toasts{max-width:calc(100vw - 24px);bottom:max(12px,env(safe-area-inset-bottom,12px))}
+  .toast{max-width:100%;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #rail *,#left-panel *,#kr-timeline *,#top-toolbars *{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}

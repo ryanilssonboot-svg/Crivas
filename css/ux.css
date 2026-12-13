@@ -1,0 +1,95 @@
+/* =====================================================================
+   ux.css — Crivas 1.1.x "experiência de uso".
+   Só refina o que já existe (mesmas cores e identidade): estados de hover/foco/ativo,
+   transições curtas, avisos, anel do pincel, central de atalhos e layout sem sobreposição.
+   Nada aqui muda a geometria dos controles principais; animações só em opacidade/transform.
+   ===================================================================== */
+:root{--ux-radius:6px;--ux-ease:cubic-bezier(.2,.7,.2,1);--ux-fast:.12s;--ux-med:.18s;--ux-focus:#9b8cff}
+
+/* ---------- rolagem discreta e foco acessível ---------- */
+*{scrollbar-width:thin;scrollbar-color:var(--n-5a5a5a,#5a5a5a) transparent}
+:focus{outline:none}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ux-focus);outline-offset:1px}
+
+/* ---------- botões: hover, pressionado, selecionado ---------- */
+.kr-btn,.kr-tool-btn,.rail-btn,.asset-btn,.tx-style{transition:background-color var(--ux-fast),border-color var(--ux-fast),box-shadow var(--ux-fast),transform .06s,opacity var(--ux-fast)}
+.kr-btn:hover,.kr-tool-btn:hover{background-color:var(--n-4a4a4a,#4a4a4a);border-color:var(--n-5d5d5d,#5d5d5d)}
+.kr-btn:active,.kr-tool-btn:active{transform:translateY(1px)}
+.kr-tool-btn.on{background:var(--kr-blue);border-color:#7fa8d1;box-shadow:inset 0 -2px 0 var(--kr-orange),0 0 0 1px rgba(127,168,209,.25)}
+.kr-tool-btn.on:hover{background:#56809f}
+.kr-btn.on:hover{filter:brightness(1.08)}
+.is-off{opacity:.38}
+.is-off:hover{background-color:inherit;border-color:inherit}
+
+/* ---------- controles deslizantes: alvo maior, resposta imediata ---------- */
+input[type=range]{cursor:pointer;height:20px;touch-action:pan-y}
+input[type=range]:hover{filter:brightness(1.12)}
+.kr-opt:hover{border-color:var(--n-3a3a3a,#3a3a3a)}
+select{cursor:pointer;transition:border-color var(--ux-fast)}
+select:hover{border-color:var(--n-6a6a6a,#6a6a6a)}
+
+/* ---------- janelas e popovers: entrada suave ---------- */
+@keyframes uxFade{from{opacity:0}to{opacity:1}}
+@keyframes uxPop{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
+.kr-modal-overlay.open{animation:uxFade var(--ux-med) ease-out}
+.kr-modal-overlay.open .kr-modal-box{animation:uxPop var(--ux-med) var(--ux-ease)}
+.floating-popover:not(.hidden){animation:uxPop var(--ux-med) var(--ux-ease)}
+
+/* ---------- camadas e linha do tempo: leitura e hover ---------- */
+.ly-item{transition:background-color var(--ux-fast),box-shadow var(--ux-fast);border-radius:var(--ux-radius)}
+.ly-item:hover{background:rgba(var(--rgb-w,255,255,255),.05)}
+.ly-item.sel{box-shadow:inset 3px 0 0 var(--kr-orange)}
+#kr-tl-layer-names>*{transition:background-color var(--ux-fast)}
+#kr-tl-layer-names>*:hover{background:rgba(var(--rgb-w,255,255,255),.04)}
+
+/* ---------- estados vazios ---------- */
+#elRecent:empty::before{content:"Os elementos que você usar aparecem aqui.";display:block;padding:8px 4px;font-size:11px;color:var(--mt);line-height:1.4}
+
+/* ---------- cursores por ferramenta ---------- */
+#stage[data-tool=picker] #cv{cursor:cell}
+#stage[data-tool=move] #cv{cursor:move}
+#stage.ring-on #cv{cursor:none}
+
+/* ---------- anel do pincel (tamanho e forma reais, visível em qualquer cor) ---------- */
+#brushRing{position:fixed;left:0;top:0;pointer-events:none;z-index:150;border-radius:50%;box-sizing:border-box;opacity:0;
+ border:1px solid rgba(var(--rgb-w,255,255,255),.95);box-shadow:0 0 0 1px rgba(0,0,0,.65),inset 0 0 0 1px rgba(0,0,0,.35);will-change:transform;transition:opacity .08s}
+#brushRing.on{opacity:1}
+#brushRing::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:rgba(var(--rgb-w,255,255,255),.95);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+
+/* ---------- avisos (toasts) ---------- */
+#toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;max-width:min(92vw,520px)}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:10px;background:var(--n-26262c,#26262c);color:var(--n-ececf1,#ececf1);border:1px solid var(--n-3d3d47,#3d3d47);border-left:3px solid var(--n-7a7a88,#7a7a88);
+ box-shadow:0 6px 22px rgba(0,0,0,.45);font-size:13px;line-height:1.35;animation:uxPop var(--ux-med) var(--ux-ease)}
+.toast.ok{border-left-color:#7ec699}.toast.erro{border-left-color:#e5484d}.toast.aviso{border-left-color:var(--kr-orange)}.toast.info{border-left-color:#7fa8d1}
+.toast.saindo{opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s}
+.toast .t-msg{flex:1;min-width:0;word-break:break-word}
+.toast button{flex:0 0 auto;border:0;border-radius:6px;padding:4px 10px;background:var(--n-3b3b46,#3b3b46);color:var(--n-ffffff,#fff);font-weight:600;cursor:pointer}
+.toast button:hover{background:var(--n-4a4a58,#4a4a58)}
+.toast .t-x{background:none;padding:2px 6px;color:var(--n-9a9aa6,#9a9aa6);font-weight:400}
+
+/* ---------- confirmação e central de atalhos (reaproveitam .kr-modal-*) ---------- */
+.ux-confirm-box{width:min(92vw,420px)}
+.ux-confirm-msg{padding:16px 16px 6px;font-size:14px;line-height:1.5;color:var(--n-e6e6e6,#e6e6e6)}
+.ux-confirm-det{padding:0 16px 10px;font-size:12px;color:var(--mt)}
+.kr-btn.perigo{background:#a8353a;border-color:#c24a50;color:#fff}
+.kr-btn.perigo:hover{background:#bf3e44}
+.ux-keys-box{width:min(94vw,640px);max-height:86vh;display:flex;flex-direction:column}
+.ux-keys-body{padding:12px 16px 16px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 22px}
+.ux-keys-body h4{margin:0 0 6px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--mt)}
+.ux-keys-body dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center;font-size:12.5px}
+.ux-keys-body dt{justify-self:start;white-space:nowrap}
+.ux-keys-body dd{margin:0;color:var(--n-d6d6d6,#d6d6d6)}
+kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--n-555555,#555555);border-bottom-width:2px;border-radius:5px;background:var(--n-2b2b2b,#2b2b2b);font:600 11px/1.5 system-ui,sans-serif;text-align:center;color:var(--n-eeeeee,#eeeeee)}
+
+/* ---------- layout: sem sobreposição e sem ferramentas escondidas em telas médias ---------- */
+@media (min-width:821px){
+ #row-config,#row-tools{flex-wrap:wrap;overflow:visible;row-gap:4px}
+ .share-btn{position:static;margin-left:auto}
+}
+@media (max-width:1500px){.tb-row .lbl{display:none}.tb-row .kr-btn{padding-left:7px;padding-right:7px}}
+.tb-row .ico{display:inline-block;min-width:1em;text-align:center}
+
+/* ---------- respeita quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

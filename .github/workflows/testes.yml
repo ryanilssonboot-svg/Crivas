@@ -1,0 +1,40 @@
+name: Testes
+on:
+  push:
+  pull_request:
+jobs:
+  rapidos:
+    name: Sintaxe, lógica e jsdom
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:logica
+      - run: npm run test:jsdom
+  navegadores:
+    name: E2E (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.browser }}
+      - name: Testes antigos em Chromium (scripts Playwright)
+        if: matrix.browser == 'chromium'
+        run: npm run test:legado
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: falhas-${{ matrix.browser }}
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14

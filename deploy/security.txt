@@ -1,0 +1,5 @@
+# Copie para /.well-known/security.txt no site publicado e preencha.
+Contact: mailto:[SEGURANCA@SEUDOMINIO.COM.BR]
+Expires: [DATA ISO, ex.: 2027-12-31T23:59:59Z]
+Preferred-Languages: pt-BR, en
+Canonical: https://[SEUDOMINIO.COM.BR]/.well-known/security.txt

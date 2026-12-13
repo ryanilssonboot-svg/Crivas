@@ -1,0 +1,35 @@
+.home-biblioteca{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.bib-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bib-topo h2{margin:0;font-size:15px}
+.bib-topo input[type=search]{flex:1;min-width:160px;padding:7px 10px;border-radius:8px;border:1px solid var(--n-444444,#444444);background:var(--n-1b1b20,#1b1b20);color:inherit}
+.bib-vazio{opacity:.65;font-size:13px;padding:6px 0}
+/* ---- Imagens recentes (estilo Krita) ---- */
+#home-screen .home-biblioteca{margin-top:0}
+.bib-topo h2{font-size:26px;font-weight:300;color:var(--mt);letter-spacing:.2px}
+.bib-topo{gap:16px;align-items:baseline}
+.bib-link{border:0;background:none;padding:0;min-height:0;color:var(--mt);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.bib-link:hover{color:var(--tx);background:none}
+.bib-link[hidden],.bib-topo input[hidden]{display:none}
+.bib-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,200px));gap:18px 16px;align-items:start;border-top:1px solid var(--bd2);padding-top:16px}
+.bib-card{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.bib-thumb{width:200px;height:200px;box-sizing:border-box;border:1px solid var(--bd2);background:var(--pn) center/contain no-repeat;background-origin:content-box;padding:1px;cursor:pointer;outline:none}
+.bib-card:hover .bib-thumb,.bib-thumb:focus-visible{border-color:var(--ac)}
+.bib-nome{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mt);font-size:13px;text-decoration:underline;cursor:pointer}
+.bib-nome:hover{color:var(--tx)}
+.bib-renomear{width:200px;box-sizing:border-box}
+.bib-acoes{display:flex;gap:10px;opacity:0;transition:opacity .12s}
+.bib-card:hover .bib-acoes,.bib-card:focus-within .bib-acoes{opacity:1}
+@media(hover:none){.bib-acoes{opacity:1}}
+.bib-acoes button{border:0;background:none;padding:0;min-height:0;color:var(--mt);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer}
+.bib-acoes button:hover{color:var(--tx);background:none}
+.bib-vazio{grid-column:1/-1}
+/* ---- Começar de um modelo: lista de links na coluna da esquerda ---- */
+.home-modelos{margin-top:30px}
+.home-modelos-titulo{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--tx)}
+.bib-modelos{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.bib-modelo-item{display:flex;align-items:baseline;gap:8px;max-width:100%}
+.bib-modelo{border:0;background:none;padding:2px 0;min-height:0;color:var(--ac);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.bib-modelo:hover{background:none;text-decoration:underline}
+.bib-modelo-x{border:0;background:none;padding:0;min-height:0;color:var(--mt);font:inherit;font-size:11px;cursor:pointer}
+.bib-modelo-x:hover{background:none;color:var(--tx)}
+#homeCreateProject{display:none!important}

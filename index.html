@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Crivas — Estúdio Criativo</title>
+<script src="js/tema-paleta.js"></script>
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/ux.css">
+<link rel="stylesheet" href="css/acabamento.css">
+<link rel="stylesheet" href="css/tela.css">
+<link rel="stylesheet" href="css/biblioteca.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/desenho.css">
+<link rel="stylesheet" href="css/video-editor.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1b20">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body class="home-active">
+
+<!-- TELA INICIAL DO CRIVAS -->
+<section id="home-screen" class="home-screen" aria-label="Página inicial do Crivas">
+ <div class="home-shell">
+  <header class="home-header">
+   <div class="home-brand"><span class="home-brand-mark">✦</span><span>CRIVAS</span><small>ESTÚDIO CRIATIVO</small></div>
+   <span class="home-header-note">Seu espaço para criar</span>
+  </header>
+  <main class="home-main">
+   <section class="home-intro">
+    <span class="home-eyebrow">IDEIAS GANHAM FORMA</span>
+    <h1>O que vamos criar hoje?</h1>
+    <p>Comece um projeto novo ou continue de onde parou.</p>
+    <div class="home-actions">
+     <button type="button" class="home-action home-action-primary" id="homeCreateProject"><span class="home-action-icon">＋</span><span><strong>Criar novo projeto</strong><small>Escolha seu espaço criativo</small></span></button>
+     <button type="button" class="home-action home-action-secondary" id="homeOpenProject"><span class="home-action-icon">↗</span><span><strong>Abrir projeto</strong><small>Abra um arquivo .crivas (ou .json antigo)</small></span></button>
+    </div>
+    <button type="button" class="home-continue" id="homeContinueProject" hidden>↻ Continuar último projeto</button>
+   </section>
+   <section class="home-spaces" aria-label="Espaços criativos do Crivas">
+    <div class="home-section-heading"><span>TRÊS ESPAÇOS</span><span>UM SÓ ESTÚDIO</span></div>
+    <div class="home-space-grid">
+     <article class="home-space-card drawing-card">
+      <div class="home-space-art"><span class="space-art-brush">✎</span><span class="space-art-orbit orbit-one"></span><span class="space-art-orbit orbit-two"></span></div>
+      <div class="home-space-copy"><span class="home-space-number">01 / ILUSTRAÇÃO</span><h2>Desenho</h2><p>Desenhe, pinte e ilustre com ferramentas de criação digital.</p></div>
+     </article>
+     <article class="home-space-card video-card">
+      <div class="home-space-art"><span class="video-art-screen">▶</span><span class="video-art-track"><i></i><i></i><i></i><b></b></span></div>
+      <div class="home-space-copy"><span class="home-space-number">02 / AUDIOVISUAL</span><h2>Vídeo</h2><p>Edite vídeos, imagens, textos e trilhas em uma timeline.</p></div>
+     </article>
+     <article class="home-space-card animation-card">
+      <div class="home-space-art"><span class="space-art-frames"><i></i><i></i><i></i><i></i></span><span class="space-art-play">▶</span></div>
+      <div class="home-space-copy"><span class="home-space-number">03 / MOVIMENTO</span><h2>Animação</h2><p>Dê vida aos desenhos com quadros, poses e movimento.</p></div>
+     </article>
+    </div>
+   </section>
+  </main>
+  <footer class="home-footer"><span>CRIVAS <b>•</b> ESTÚDIO CRIATIVO</span><span>Crie no seu ritmo.</span></footer>
+ </div>
+</section>
+
+<!-- EDITOR DE VÍDEO: ambiente independente do editor de desenho/animação -->
+<section id="video-editor" class="ve-app" aria-label="Editor de vídeo" hidden>
+ <header class="ve-topbar">
+  <div class="ve-brand"><span>✦</span><strong>CRIVAS</strong><small>VIDEO EDITOR</small></div>
+  <button type="button" id="veBackHome" class="ve-btn ve-home-btn" title="Voltar ao início">⌂ <span>Início</span></button>
+  <input id="veProjectName" class="ve-project-name" value="Meu vídeo" aria-label="Nome do projeto" maxlength="80">
+  <span class="ve-top-spacer"></span>
+  <span id="veSaveStatus" class="ve-save-status">● Salvo localmente</span>
+  <button type="button" id="veOpenProject" class="ve-btn">Abrir projeto</button>
+  <button type="button" id="veSaveProject" class="ve-btn">Salvar projeto</button>
+  <button type="button" id="veExportProject" class="ve-btn ve-primary">Exportar vídeo</button>
+ </header>
+ <div class="ve-workspace">
+  <aside class="ve-media-panel" id="veMediaPanel">
+   <div class="ve-panel-head"><div><span class="ve-eyebrow">BIBLIOTECA</span><h2>Mídia do projeto</h2></div><span class="ve-count" id="veMediaCount">0</span></div>
+   <div class="ve-import-actions">
+    <button type="button" class="ve-import-btn" id="veImportMedia">＋ Importar mídia</button>
+    <button type="button" class="ve-icon-btn" id="veImportFolder" title="Selecionar vários arquivos">▤</button>
+   </div>
+   <p class="ve-muted">Vídeos, imagens e áudios. Importe e adicione os arquivos à timeline.</p>
+   <div id="veMediaList" class="ve-media-list"><div class="ve-empty-media"><span>▧</span><strong>Sua biblioteca está vazia</strong><small>Importe arquivos para começar a editar.</small></div></div>
+   <input type="file" id="veMediaInput" accept="video/*,audio/*,image/*,.mp4,.webm,.mov,.m4v,.mp3,.wav,.ogg,.png,.jpg,.jpeg,.webp" multiple hidden>
+   <input type="file" id="veProjectInput" accept=".crivas-video,.zip,application/zip" hidden>
+  </aside>
+  <main class="ve-center">
+   <div class="ve-preview-heading"><span>PRÉ-VISUALIZAÇÃO</span><span id="vePreviewResolution">1920 × 1080 · 16:9</span></div>
+   <div class="ve-preview-wrap"><canvas id="vePreview" width="1920" height="1080" aria-label="Pré-visualização do vídeo"></canvas><div id="vePreviewHint" class="ve-preview-hint"><span>▶</span><strong>Seu vídeo aparecerá aqui</strong><small>Adicione mídias à timeline para começar.</small></div></div>
+   <div class="ve-transport">
+    <div class="ve-transport-buttons"><button type="button" id="veJumpStart" title="Ir ao início">⏮</button><button type="button" id="veStepBack" title="Voltar 1 segundo">−1s</button><button type="button" id="vePlay" class="ve-play-btn" title="Reproduzir / Pausar">▶</button><button type="button" id="veStepForward" title="Avançar 1 segundo">+1s</button><button type="button" id="veJumpEnd" title="Ir ao final">⏭</button></div>
+    <div class="ve-time-readout"><strong id="veCurrentTime">00:00.00</strong><span>/</span><span id="veTotalTime">00:00.00</span></div>
+    <label class="ve-resolution">Tela <select id="veResolution"><option value="1920x1080">1080p · 16:9</option><option value="1280x720">720p · 16:9</option><option value="1080x1920">1080p · 9:16</option><option value="1080x1080">1080p · 1:1</option></select></label>
+   </div>
+   <section class="ve-timeline-panel">
+    <div class="ve-timeline-toolbar">
+     <div class="ve-timeline-title"><span class="ve-eyebrow">EDIÇÃO</span><strong>Linha do tempo</strong></div>
+     <div class="ve-edit-actions"><button type="button" id="veAddText" title="Adicionar texto">＋ Texto</button><button type="button" id="veSplit" title="Dividir clipe no indicador">✂ Dividir</button><button type="button" id="veDuplicate" title="Duplicar clipe selecionado">▣ Duplicar</button><button type="button" id="veDelete" title="Excluir clipe selecionado">⌫ Excluir</button><button type="button" id="veAddTrack" title="Adicionar faixa">＋ Faixa</button></div>
+     <label class="ve-zoom">Zoom <input type="range" id="veZoom" min="30" max="140" value="70"><span id="veZoomValue">70 px/s</span></label>
+    </div>
+    <div class="ve-timeline" id="veTimeline">
+     <div class="ve-track-labels" id="veTrackLabels"></div>
+     <div class="ve-timeline-scroll" id="veTimelineScroll"><div class="ve-timeline-content" id="veTimelineContent"><div class="ve-ruler" id="veRuler"></div><div id="veTrackRows"></div><div class="ve-playhead" id="vePlayhead"><i></i></div></div></div>
+    </div>
+    <div class="ve-timeline-foot"><span>Arraste os clipes para reorganizar · Puxe as bordas para ajustar a duração</span><span id="veTimelineDuration">00:00</span></div>
+   </section>
+  </main>
+  <aside class="ve-inspector-panel">
+   <div class="ve-panel-head"><div><span class="ve-eyebrow">AJUSTES</span><h2>Propriedades</h2></div></div>
+   <div id="veInspector" class="ve-inspector"><div class="ve-inspector-empty"><span>◫</span><strong>Nenhum clipe selecionado</strong><small>Selecione um clipe na timeline para editar suas propriedades.</small></div></div>
+   <div class="ve-shortcuts"><strong>Atalhos</strong><span><kbd>Espaço</kbd> Reproduzir / pausar</span><span><kbd>Delete</kbd> Excluir clipe</span><span><kbd>Ctrl</kbd> + <kbd>S</kbd> Salvar projeto</span></div>
+  </aside>
+ </div>
+ <div id="veExportOverlay" class="ve-export-overlay" hidden><div class="ve-export-dialog"><div class="ve-export-title"><strong>Exportar vídeo</strong><button type="button" id="veCloseExport" aria-label="Fechar">×</button></div><p>Renderize a timeline em tempo real e baixe o resultado como WebM. A disponibilidade de MP4 depende do suporte de codificação do navegador.</p><div class="ve-export-options"><label>Resolução<select id="veExportResolution"><option value="1920x1080">1080p</option><option value="1280x720">720p</option><option value="1080x1920">1080 × 1920</option><option value="1080x1080">1080 × 1080</option></select></label><label>Quadros por segundo<select id="veExportFps"><option>30</option><option>24</option><option>60</option></select></label></div><div class="ve-export-progress"><div id="veExportProgress"></div></div><p id="veExportStatus" class="ve-export-status">Pronto para exportar.</p><div class="ve-export-footer"><button type="button" id="veCancelExport">Cancelar</button><button type="button" id="veStartExport" class="ve-primary">Iniciar exportação</button></div></div></div>
+</section>
+
+<!-- Seletor do tipo de projeto novo -->
+<div id="new-project-modal" class="kr-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="newProjectTitle">
+ <div class="kr-modal-box project-choice-box">
+  <div class="kr-modal-header"><span id="newProjectTitle">＋ Criar novo projeto</span><button class="kr-btn" id="closeNewProject" aria-label="Fechar">✕</button></div>
+  <div class="project-choice-body">
+   <div class="tela-box" id="telaBox">
+    <label class="kr-field"><span>Tamanho da tela:</span><select id="telaPreset" aria-label="Tamanho da tela do projeto"></select></label>
+    <div class="tela-custom" id="telaCustom" hidden>
+     <label class="kr-field"><span>Largura</span><input type="number" id="telaW" value="800" step="1" inputmode="numeric"> px</label>
+     <label class="kr-field"><span>Altura</span><input type="number" id="telaH" value="600" step="1" inputmode="numeric"> px</label>
+    </div>
+    <p class="hint tela-memo" id="telaMemo" role="status"></p>
+   </div>
+   <p>Em qual espaço você quer trabalhar?</p>
+   <div class="project-choice-grid">
+    <button type="button" class="project-choice drawing-choice" data-new-workspace="drawing"><span class="choice-icon">✎</span><strong>Desenho</strong><small>Pintura e ilustração</small><span class="choice-cta">Criar projeto →</span></button>
+    <button type="button" class="project-choice video-choice" data-new-workspace="video"><span class="choice-icon">▶</span><strong>Vídeo</strong><small>Edição audiovisual</small><span class="choice-cta">Criar projeto →</span></button>
+    <button type="button" class="project-choice animation-choice" data-new-workspace="animation"><span class="choice-icon">▶</span><strong>Animação</strong><small>Quadro a quadro</small><span class="choice-cta">Criar projeto →</span></button>
+   </div>
+  </div>
+ </div>
+</div>
+<input type="file" id="fileOpen" accept=".crivas,.crivas-video,.zip,.json,application/json,application/zip" hidden>
+
+<!-- BARRAS SUPERIORES (2 fileiras fixas) -->
+<div id="top-toolbars">
+ <!-- Fileira de cima: configuração, sistema & exportação, transformações do quadro -->
+ <div class="tb-row" id="row-config">
+  <div class="kr-brand" title="Crivas — Estúdio Criativo"><span aria-hidden="true">✦</span><strong>Crivas</strong></div>
+  <button class="kr-btn home-nav-btn" id="backHomeBtn" title="Voltar à página inicial">⌂ Início</button>
+  <span class="workspace-badge" id="workspaceBadge">Animação</span>
+  <div class="tb-group">
+   <span class="tb-label">⚙ Ferramenta</span>
+   <label class="kr-opt" title="Tamanho"><span>Tamanho</span><input type="range" id="size" min="1" max="60" value="6"><span id="sizeV">6</span></label>
+   <label class="kr-opt" title="Opacidade do traço"><span>Opacidade</span><input type="range" id="opacity" min="5" max="100" step="5" value="100"><span id="opacityV">100%</span></label>
+   <label class="kr-opt" title="Cor principal — clique para editar cores"><span>Cor</span><button type="button" id="colorBtn" class="color-btn" aria-label="Editar cores"></button><input type="color" id="color" value="#222222" hidden></label>
+   <label class="kr-opt" title="Estabilizador de traço (pincel)"><span>Estab.</span><input type="range" id="stab" min="0" max="100" value="40"><span id="stabV">40</span>
+    <select id="stabModo" title="Algoritmo do estabilizador"><option value="lerp">Lerp</option><option value="media">Média</option></select></label>
+  </div>
+  <div class="tb-group">
+   <span class="tb-label">⟲ Quadro</span>
+   <button class="kr-btn" id="flipH" title="Inverter horizontalmente (visualização)">↔ Inverter H</button>
+   <button class="kr-btn" id="flipV" title="Inverter verticalmente (visualização)">↕ Inverter V</button>
+   <button class="kr-btn" id="resetView" title="Resetar zoom, posição e inversões">⟲ Reset</button>
+   <button class="kr-btn" id="resizeCanvasBtn" title="Tamanho da tela: cortar ou expandir o projeto">▭ Tela</button>
+  </div>
+  <span style="flex:1"></span>
+  <button class="share-btn" id="openExport" title="Salvar, abrir e exportar">⬆ Exportar</button>
+ </div>
+
+ <!-- Fileira de baixo: ferramentas -->
+ <div class="tb-row" id="row-tools">
+  <div class="kr-group">
+   <button data-t="brush" class="kr-tool-btn on" title="Pincel (P)">🖌️</button>
+   <button data-t="pencil" class="kr-tool-btn" title="Lápis (N)">✏️</button>
+   <button data-t="eraser" class="kr-tool-btn" title="Borracha (E)">🧽</button>
+   <button data-t="line" class="kr-tool-btn" title="Linha (L)">╱</button>
+   <button data-t="rectangle" class="kr-tool-btn" title="Retângulo (R)">▭</button>
+   <button data-t="circle" class="kr-tool-btn" title="Círculo (C)">◯</button>
+   <button data-t="fill" class="kr-tool-btn" title="Balde de Tinta (B)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g transform="rotate(-28 11 12)"><path d="M5.5 9.5 6.9 19.6Q7 20.8 8.2 20.8H13.8Q15 20.8 15.1 19.6L16.5 9.5Z" fill="#8fa3b8" stroke="#e8edf2" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="11" cy="9.5" rx="5.5" ry="1.7" fill="#ff9a3c" stroke="#e8edf2" stroke-width="1.3"/><path d="M5.8 8.6C5.4 3.2 16.6 3.2 16.2 8.6" fill="none" stroke="#e8edf2" stroke-width="1.3" stroke-linecap="round"/></g><path d="M20.2 12.8c1.5 2 2.3 3.2 2.3 4.3a2.3 2.3 0 0 1-4.6 0c0-1.1.8-2.3 2.3-4.3Z" fill="#ff9a3c"/></svg></button>
+   <button data-t="picker" class="kr-tool-btn" title="Conta-gotas (S)">💉</button>
+  </div>
+  <div class="kr-group">
+   <button data-t="zoom" class="kr-tool-btn" title="Zoom (Z) — clique aproxima, Shift afasta, roda do mouse">🔍</button>
+   <button class="kr-btn view-btn" id="zoomOutBtn" title="Diminuir zoom (−)">−</button>
+   <span id="zoomLabel" class="tb-label" style="min-width:42px;text-align:center">100%</span>
+   <button class="kr-btn view-btn" id="zoomInBtn" title="Aumentar zoom (+)">+</button>
+   <button class="kr-btn view-btn" id="fitViewBtn" title="Enquadrar tela inteira (0)">⤢ Ajustar</button>
+   <button data-t="hand" class="kr-tool-btn" title="Mão / Panorâmica (H ou segure Espaço)">✋</button>
+  </div>
+  <div class="kr-group" id="objectToolsGroup">
+   <button data-t="stamp" class="kr-tool-btn" title="Carimbo (formas e ativos)">⭐</button>
+   <button data-t="move" class="kr-tool-btn" title="Mover objetos (V)">✥</button>
+  </div>
+  <div class="kr-group" id="boneToolsGroup">
+   <button data-t="bone" class="kr-tool-btn" title="Ossos / articulações (J)">🦴</button>
+  </div>
+  <div class="kr-group">
+   <button class="kr-btn" id="undo" title="Desfazer (Ctrl+Z)">↩</button>
+   <button class="kr-btn" id="redo" title="Refazer (Ctrl+Y)">↪</button>
+   <button class="kr-btn" id="clr" title="Limpar quadro atual">🗑️</button>
+  </div>
+  <div class="kr-group" id="layoutControls" title="Ajustar área da tela">
+   <button class="kr-btn" id="toggleLeftBtn" title="Mostrar/Ocultar painel lateral">◧ Painel</button>
+   <button class="kr-btn" id="toggleTlBtn" title="Mostrar/Ocultar linha do tempo">⬓ Linha do Tempo</button>
+   <button class="kr-btn" id="focusModeBtn" title="Expandir quadro ao máximo (Modo Foco)">⛶ Foco</button>
+   <button class="kr-btn" id="fullscreenBtn" title="Entrar ou sair da tela cheia do navegador">⛶ Tela Cheia</button>
+  </div>
+  <span style="flex:1"></span>
+  <span id="cacheStatus" title="Backup automático no navegador">● Cache ativo</span>
+ </div>
+</div>
+
+<!-- MODAL: TAMANHO DA TELA (cortar/expandir) -->
+<div id="resize-modal" class="kr-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resizeTitle">
+ <div class="kr-modal-box resize-box">
+  <div class="kr-modal-header"><span id="resizeTitle">▭ Tamanho da tela</span><button class="kr-btn" id="closeResize" aria-label="Fechar" style="padding:1px 6px">✕</button></div>
+  <div class="resize-body">
+   <p class="hint" id="resAtual"></p>
+   <div class="resize-dims">
+    <label class="kr-field"><span>Largura</span><input type="number" id="resW" step="1" inputmode="numeric"> px</label>
+    <label class="kr-field"><span>Altura</span><input type="number" id="resH" step="1" inputmode="numeric"> px</label>
+   </div>
+   <div class="resize-anchor"><span class="hint">Âncora:</span><div id="resizeAnchors" role="group" aria-label="Âncora do desenho"></div></div>
+   <p class="hint" id="resInfo" role="status"></p>
+   <p class="hint tela-memo" id="resMemo" role="status"></p>
+  </div>
+  <div class="kr-modal-footer"><button class="kr-btn" id="resCancel">Cancelar</button><button class="kr-btn on" id="resApply">Redimensionar</button></div>
+ </div>
+</div>
+
+<!-- MODAL DE EXPORTAÇÃO -->
+<div id="export-modal" class="kr-modal-overlay">
+ <div class="kr-modal-box">
+  <div class="kr-modal-header">
+   <span>⬆ Exportar</span>
+   <button class="kr-btn" id="closeExport" style="padding:1px 6px">✕</button>
+  </div>
+  <div class="kr-modal-body">
+   <div class="exp-proj"><button class="kr-btn" id="save" title="Salvar projeto (.crivas)">💾 Salvar projeto</button><button class="kr-btn" id="open" title="Abrir projeto (.crivas ou .json antigo)">📂 Abrir projeto</button></div>
+   <span class="exp-title">Baixar como</span>
+   <label class="kr-field">
+    <span>Formato do Arquivo:</span>
+    <select id="expFormat">
+     <optgroup label="Imagem estática (quadro atual)">
+      <option value="img-png">Imagem PNG (.png)</option>
+      <option value="img-jpg">Imagem JPG (.jpg)</option>
+      <option value="img-webp">Imagem WebP (.webp)</option>
+      <option value="camadas">Camadas separadas (.zip de PNGs)</option>
+     </optgroup>
+     <optgroup label="Animação">
+     <option value="mp4">Vídeo MP4 (.mp4)</option>
+     <option value="webm">Vídeo WebM (.webm — leve)</option>
+     <option value="gif">Imagem animada GIF (.gif)</option>
+     <option value="png">Sequência de PNGs (.zip)</option>
+     </optgroup>
+     <option value="crivas">Projeto Crivas (.crivas — editável)</option>
+    </select>
+   </label>
+
+   <div id="expVideoOpts" class="exp-opts">
+    <label class="kr-field"><span>Taxa de Quadros (FPS):</span><input type="number" id="expFps" min="1" max="60" value="12"></label>
+    <div class="exp-linha">
+     <label class="kr-field"><span>Do quadro:</span><input type="number" id="expDe" min="0" max="9999" value="0"></label>
+     <label class="kr-field"><span>Até o quadro:</span><input type="number" id="expAte" min="0" max="9999" value="23"></label>
+    </div>
+    <label class="kr-field"><span>Resolução:</span>
+     <select id="expRes">
+      <option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option>
+      <option value="1" selected>100% (original)</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option>
+     </select>
+    </label>
+    <label class="kr-field" id="expQualRow" style="display:none"><span>Qualidade:</span><input type="range" id="expQual" min="40" max="100" value="92"><span id="expQualV">92%</span></label>
+    <label class="exp-check" id="expTranspRow"><input type="checkbox" id="expTransp"> <span>Fundo transparente <small>(oculta a camada "Plano de fundo")</small></span></label>
+    <label class="exp-check" id="expLoopRow"><input type="checkbox" id="expLoop" checked> <span>Repetir em loop</span></label>
+    <p class="hint" id="expDurationHint">Duração estimada: 2.0s</p>
+    <p class="hint" id="expInfoHint"></p>
+   </div>
+
+   <div id="expProgressBox" style="display:none;margin-top:8px">
+    <div class="kr-progress-bar"><div id="expProgressFill"></div></div>
+    <p class="hint" id="expStatusText" style="text-align:center;margin-top:4px">Renderizando...</p>
+   </div>
+  </div>
+  <div class="kr-modal-footer">
+   <button class="kr-btn" id="cancelExport">Cancelar</button>
+   <button class="kr-btn on" id="startExport">⬇ Exportar Agora</button>
+  </div>
+ </div>
+</div>
+
+<div id="main">
+ <!-- PAINEL LATERAL ESQUERDO: ACORDEÕES -->
+ <aside id="left-panel">
+  <nav id="rail" aria-label="Painéis">
+   <button class="rail-btn on" data-pane="elementos" title="Elementos"><i>▦</i><span>Elementos</span></button>
+   <button class="rail-btn" data-pane="texto" title="Texto"><i>T</i><span>Texto</span></button>
+   <button class="rail-btn animation-only" data-pane="animacao" title="Bonecos e cabelos"><i>🤸</i><span>Animação</span></button>
+   <button class="rail-btn" data-pane="camadas" title="Camadas — arraste para reorganizar"><i>🗂</i><span>Camadas</span></button>
+   <button type="button" id="resetWorkspaceBtn" class="rail-utility" title="Restaurar organização e tamanhos dos painéis" aria-label="Restaurar espaço de trabalho">↺<span>Restaurar</span></button>
+  </nav>
+  <div id="pane-wrap">
+   <section class="pane on" id="pane-elementos">
+    <label class="el-search"><span>🔍</span><input id="elSearch" type="search" placeholder="Busque elementos" autocomplete="off"></label>
+    <div id="el-home">
+     <div class="el-h"><strong>Usados recentemente</strong></div>
+     <div id="elRecent" class="el-strip"></div>
+     <div class="el-h"><strong>Explorar categorias</strong></div>
+     <div id="elCats" class="el-cats"></div>
+    </div>
+    <div id="el-view" hidden>
+     <div class="el-back"><button class="kr-btn" id="elBack">‹ Voltar</button><strong id="elViewTitle"></strong></div>
+     <button class="asset-btn" id="sa" hidden>＋ Salvar camada atual como ativo</button>
+     <div id="elGrid" class="el-grid"></div>
+     <p class="hint" id="elEmpty" hidden></p>
+     <div id="el-shape-cfg" hidden>
+      <label class="cfg-row"><span>Tamanho</span><input type="range" id="shapeSize" min="20" max="250" value="60"><span id="shapeSizeV">60</span></label>
+      <label class="cfg-row"><span>Pontas</span><input type="range" id="shapePts" min="3" max="12" value="5"><span id="shapePtsV">5</span></label>
+      <label class="cfg-row"><span>Preencher</span><input type="checkbox" id="shapeFill" checked></label>
+      <p class="hint" id="shapeHint">Usa a cor, a opacidade e a espessura da barra superior.</p>
+     </div>
+    </div>
+    <label class="cfg-row el-scale" title="Tamanho com que o elemento é colocado no quadro"><span>Escala</span><input type="range" id="scale" min="20" max="300" value="100"><span id="scaleV">100%</span></label>
+   </section>
+   <section class="pane" id="pane-texto">
+    <button class="tx-add" id="txAddBox">＋ Adicionar uma caixa de texto</button>
+    <div class="el-h"><strong>Estilos de texto padrão</strong></div>
+    <button class="tx-style" data-ts="64" style="font:bold 24px Arial">Adicionar um título</button>
+    <button class="tx-style" data-ts="40" style="font:bold 17px Arial">Adicionar um subtítulo</button>
+    <button class="tx-style" data-ts="24" style="font:13px Arial">Adicionar um pouco de corpo de texto</button>
+    <div class="el-h"><strong>Fontes</strong></div>
+    <div id="txFonts" class="tx-fonts"></div>
+    <p class="hint">Clique no quadro com a ferramenta Texto (T) para criar uma caixa. Clique duas vezes para editar; arraste os pontos para redimensionar e girar.</p>
+   </section>
+   <section class="pane" id="pane-animacao">
+  <div class="acc-h open animation-only" data-target="acc-bonecos"><span>🤸 Boneco & Ações</span><i>▾</i></div>
+  <div class="acc-c open animation-only" id="acc-bonecos">
+   <button class="asset-btn" id="novoBoneco">＋ Novo boneco (nova camada)</button>
+   <button class="asset-btn" data-action="neutra">🧍 Pose Neutra</button>
+   <button class="asset-btn" data-action="andar">🚶 Andar</button>
+   <button class="asset-btn" data-action="correr">🏃 Correr</button>
+   <button class="asset-btn" data-action="pular">🦘 Pular</button>
+   <button class="asset-btn" data-action="acenar">👋 Acenar</button>
+   <button class="asset-btn" data-action="chutar">🥋 Chutar</button>
+   <button class="asset-btn" data-action="dancar">💃 Dançar</button>
+   <p class="hint">A ação gera os quadros a partir do quadro atual, no boneco da camada ativa. Cada boneco vive na sua camada.</p>
+  </div>
+
+  <div class="acc-h animation-only" data-target="acc-cabelos"><span>💇 Cabelos</span><i>▾</i></div>
+  <div class="acc-c animation-only" id="acc-cabelos">
+   <label class="cfg-row"><span>Cor do cabelo</span><input type="color" id="hairColor" value="#1b1b1b"></label>
+   <div id="hairList"></div>
+   <p class="hint" id="hairHint">Selecione um estilo.</p>
+  </div>
+  <div class="acc-h animation-only" data-target="acc-olhos"><span>👁️ Olhos</span><i>▾</i></div>
+  <div class="acc-c animation-only" id="acc-olhos">
+   <label class="cfg-row"><span>Cor dos olhos</span><input type="color" id="eyeColor" value="#202020"></label>
+   <div id="eyeList" class="eye-list"></div>
+   <p class="hint" id="eyeHint">Escolha um dos 10 estilos para o boneco da camada ativa.</p>
+  </div>
+   </section>
+   <section class="pane" id="pane-camadas">
+    <div class="ly-wrap">
+   <div id="layerAdvancedControls" class="layer-advanced-controls"></div>
+   <div class="rv-panel"><h3>▧ Referências visuais</h3><input type="file" id="referenceFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><div id="referenceControls"></div></div>
+   <div class="ly-box" id="lys"></div>
+   <button class="asset-btn" id="addLayer">＋ Nova camada</button>
+    </div>
+   </section>
+  </div>
+ </aside>
+
+ <!-- DIVISOR REDIMENSIONÁVEL ESQUERDO -->
+ <div id="resizer-left" class="resizer-v" title="Arraste para ajustar a largura do painel"><span>⋮</span></div>
+
+ <!-- ÁREA CENTRAL -->
+ <div id="stage"><canvas id="cv" width="800" height="600"></canvas></div>
+</div>
+
+<!-- LINHA DO TEMPO -->
+<div id="kr-timeline">
+ <div id="resizer-tl" class="resizer-h" title="Arraste para ajustar a altura da linha do tempo"><span>⋯</span></div>
+ <div id="kr-tl-header">
+  <button class="kr-btn" id="first" title="Primeiro quadro">⏮</button>
+  <button class="kr-btn" id="prev" title="Quadro anterior">‹</button>
+  <button class="kr-btn" id="stop" title="Parar">⏹</button>
+  <button class="kr-btn" id="play" title="Reproduzir / Pausar (Enter)">▶</button>
+  <button class="kr-btn" id="next" title="Próximo quadro">›</button>
+  <button class="kr-btn" id="last" title="Último quadro">⏭</button>
+  <span class="kr-sep"></span>
+  <div class="kr-num-box" title="Quadro atual">Frame <input type="number" id="frameNum" value="0" min="0"></div>
+  <div class="kr-num-box" title="FPS da animação">FPS <input type="number" id="fpsInput" value="12" min="1" max="60" style="width:36px"></div>
+  <span class="kr-sep"></span>
+  <button class="kr-btn" id="addKey" title="Novo quadro-chave em branco">📄+ Novo</button>
+  <button class="kr-btn" id="dupKey" title="Duplicar quadro atual no próximo">📑 Duplicar</button>
+  <button class="kr-btn" id="delKey" title="Excluir quadro-chave">🗑️ Excluir</button>
+  <span style="flex:1"></span>
+  <button class="kr-btn active" id="onionToggle" title="Ativar/Desativar Papel Cebola">🧅 Cebola <span id="onionGear" class="gear" title="Configurar cebola">⚙</span></button>
+ </div>
+
+ <div id="kr-tl-body">
+  <div id="kr-tl-left">
+   <div id="kr-tl-left-top"><span>Camada</span><span>↔</span></div>
+   <div id="kr-tl-layer-names"></div>
+  </div>
+  <div id="kr-tl-right">
+   <div id="kr-ruler"></div>
+   <div id="kr-tracks"></div>
+  </div>
+ </div>
+
+ <!-- Popover translúcido da cebola (oculto por padrão) -->
+ <div id="onionPop" class="floating-popover hidden">
+  <div class="popover-header"><span>🧅 Casca de Cebola</span><button class="kr-btn" id="onionClose" style="padding:0 6px;min-height:20px">✕</button></div>
+  <div class="popover-body">
+   <div class="onion-row"><label for="ob">Antes</label><input type="range" id="ob" min="0" max="10" value="2"><input type="number" id="obN" min="0" max="10" value="2"><span id="obV" hidden>2</span></div>
+   <div class="onion-row"><label for="oa">Depois</label><input type="range" id="oa" min="0" max="10" value="1"><input type="number" id="oaN" min="0" max="10" value="1"><span id="oaV" hidden>1</span></div>
+   <div class="onion-row"><label for="obOp" style="width:78px">Opac. antes</label><input type="range" id="obOp" min="5" max="80" step="5" value="20"><span id="obOpV" style="width:34px;text-align:right">20%</span></div>
+   <div class="onion-row"><label for="oaOp" style="width:78px">Opac. depois</label><input type="range" id="oaOp" min="5" max="80" step="5" value="10"><span id="oaOpV" style="width:34px;text-align:right">10%</span></div>
+   <div class="onion-row"><label for="onionAll" style="width:auto;flex:1">Todas as camadas</label><input type="checkbox" id="onionAll" title="Desligado: só a camada ativa (como no Krita)"></div>
+   <p class="hint">Desenhos anteriores (vermelho) e posteriores (verde), com opacidade decrescente. Quadros repetidos não geram fantasma duplicado.</p>
+  </div>
+ </div>
+</div>
+
+<!-- Scripts: geradores e motor primeiro; app.js (estado + UI) por último -->
+<script src="js/seguranca.js"></script>
+<script src="js/tela.js"></script>
+<script src="js/camadas-corte.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/gif.js"></script>
+<script src="js/video.js"></script>
+<script src="js/memoria.js"></script>
+<script src="js/cabelos.js"></script>
+<script src="js/olhos.js"></script>
+<script src="js/formas.js"></script>
+<script src="js/animacao.js"></script>
+<script src="js/cebola.js"></script>
+<script src="js/estabilizador.js"></script>
+<script src="js/hierarquia.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/camadas-avancadas.js" defer></script>
+<script src="js/referencias.js" defer></script>
+<script src="js/projeto.js" defer></script>
+<script src="js/exportar.js" defer></script>
+<script src="js/pinceis.js" defer></script>
+<script src="js/degrade.js" defer></script>
+<script src="js/extras.js" defer></script>
+<script src="js/simetria.js" defer></script>
+<script src="js/selecao.js" defer></script>
+<script src="js/cores.js" defer></script>
+<script src="js/painel.js" defer></script>
+<script src="js/texto.js" defer></script>
+<script src="js/grupos.js" defer></script>
+<script src="js/ux.js" defer></script>
+<script src="js/tela-ui.js" defer></script>
+<script src="js/guias.js" defer></script>
+<script src="js/pinceis-pro.js" defer></script>
+<script src="js/selecao-pro.js" defer></script>
+<script src="js/vetor.js" defer></script>
+<script src="js/trilhas.js" defer></script>
+<script src="js/audio-proj.js" defer></script>
+<script src="js/exportar-pro.js" defer></script>
+<script src="js/biblioteca.js" defer></script>
+<script src="js/comandos.js" defer></script>
+<script src="js/pwa.js" defer></script>
+<script src="js/inicio.js" defer></script>
+<script src="js/desenho-ui.js" defer></script>
+<script src="js/video-editor.js" defer></script>
+</body>
+</html>
